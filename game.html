@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Play TETRIS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav>
+    <span class="logo">TETRIS</span>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="game.html">Play</a></li>
+      <li><a href="highscores.html">High Scores</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="game-container">
+      <div class="game-board-wrapper">
+        <canvas id="gameCanvas" width="300" height="600"></canvas>
+        <button id="startBtn" class="btn btn-primary">Start Game</button>
+      </div>
+
+      <div class="game-sidebar">
+        <div class="sidebar-panel">
+          <h3>Score</h3>
+          <div class="score-display" id="scoreDisplay">0</div>
+        </div>
+        <div class="sidebar-panel">
+          <h3>Level</h3>
+          <div class="score-display" id="levelDisplay">1</div>
+        </div>
+        <div class="sidebar-panel">
+          <h3>Lines</h3>
+          <div class="score-display" id="linesDisplay">0</div>
+        </div>
+        <div class="sidebar-panel">
+          <h3>Next</h3>
+          <canvas id="nextCanvas" width="120" height="120"></canvas>
+        </div>
+        <div class="sidebar-panel">
+          <h3>Controls</h3>
+          <div class="controls-info">
+            ← → : Move<br>
+            ↑ : Rotate<br>
+            ↓ : Soft Drop<br>
+            Space : Hard Drop
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Game Over / New High Score Modal -->
+  <div id="gameOverModal" class="modal-overlay hidden">
+    <div class="modal">
+      <h2 id="modalTitle">Game Over</h2>
+      <p id="modalMessage">Final Score: <span id="finalScore">0</span></p>
+      <div id="nameInputGroup" class="hidden">
+        <label>Enter your name for the leaderboard:</label>
+        <input type="text" id="playerName" maxlength="15" placeholder="Your name">
+      </div>
+      <div class="modal-buttons">
+        <button id="playAgainBtn" class="btn btn-primary">Play Again</button>
+        <button id="viewScoresBtn" class="btn hidden">Save & View Scores</button>
+        <a href="index.html" class="btn">Home</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
